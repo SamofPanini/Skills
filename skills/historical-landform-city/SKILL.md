@@ -12,8 +12,9 @@ description: "为一个城市还原几百年来的地形地貌变迁，并做成
 1. 读项目记忆里的 `new-city-guide` 和 `efficient-workflow`，以及 `/mnt/project-files/poc-step5/README.md`（若存在）。README 写了脚本顺序和换城市必须改的地方。文件不在时，按下面的步骤重做，不要假设脚本可用。不要通读旧线程。
 2. 确认三件事：城市和范围、在哪台设备上看、交付方式。用户已经说过的不要再问。
 3. 地貌是主题。气候、文化和饮食只在用户要求时加入。
-4. 新城市加进现有的合并版 `/mnt/project-files/poc-step11-merged/app`，做法见它的 README「加一个城市」。不要另起一个程序。
-5. 若脚本里还写死热田的坐标、年份和多边形，先把它们移到城市设置文件，再开始做新城市，并确认热田重新生成后结果不变。
+4. 新城市先在自己的文件夹里做小样，认可后才并入合并版 `/mnt/project-files/poc-step11-merged/app`。用 `/mnt/project-files/tools/city.py new` 生成骨架，画面用 `common/shore.js`，不要重写。内陆城市先判断这套海岸画面是否合用。
+5. 多条线同时进行时，按 `efficient-workflow` 的并行规则：只写自己的文件夹、Notion 页和记忆文件；合并版、版本号和发布由指定的线程负责。
+6. 若用到仍写死热田的脚本，先把坐标、年份和多边形移到城市设置文件，并确认热田重新生成后结果不变。
 
 ## 第 1 步：先查资料，再定年代
 
@@ -66,11 +67,11 @@ description: "为一个城市还原几百年来的地形地貌变迁，并做成
 
 ## 第 5 步：测试与交付
 
-1. 按 `historical-map-release` 检查和发布。没有这个 skill 时，用 `/mnt/project-files/tools` 的 `check.cjs` 检查播放、三种尺寸和切换，用 `changed.py` 列出改过的文件。先在 `check.cjs` 里给新城市加一项。
+1. 按 `historical-map-release` 检查和发布。没有这个 skill 时，用 `/mnt/project-files/tools` 的 `check.cjs` 检查播放、三种尺寸和切换，用 `changed.py` 列出改过的文件。小样阶段用 `check.cjs --only <id>` 只查自己这一个；交货前填好 `handoff.json`，并通过 `city.py check`。
 2. 逐个年代看，再看几个过渡中的时刻，留意标注重叠和说明栏挡住重点。播放跑到结束时用快速播放，不要按真实速度等。
 3. 更新 Artifact 前先列出现有文件和版本，只替换改过的文件。
 4. 告诉用户哪些只在电脑上测过，哪些需要在 iPad 上确认。模拟测试不能代替真机帧率。
-5. 同步更新规划页、证据清单和项目记忆。
+5. 更新该城市在 Notion 的页面（进度、结论、交接、评审重点）、它下面的依据清单和项目记忆。链接见项目记忆 `notion-pages`。
 
 ## 汇报
 
