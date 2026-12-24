@@ -13,7 +13,7 @@ description: 对 SamOfPanini vault 的咖啡认知文件夹（_3.PROJECT/coffee 
 ## 0. 开工三查（任一不对先查原因，不开工）
 
 ```
-git branch --merged main | grep coffee          # 未合并 ⇒ 继续往 coffee-instr-* 分支追加
+git status --porcelain -- .                       # 看工作区里有哪些尚未由用户提交的改动（vault 提交由用户手动）
 python3 -I tools/count_unverified.py . --baseline   # 读数应与上次收尾一致
 python3 -I tools/verify_pointers.py .
 ```
@@ -51,13 +51,13 @@ python3 -I tools/apply_edits.py . <scratch>/edits.json
 - `CHANGELOG_coffee.md` 顶部追加一段；有意新增的「未核」写明条数与理由后 `count_unverified.py --write-baseline`。
 - 收官时：`plan.md` §0.1 与对应 P 行打 ✅；`_3.PROJECT/STEWARD.md` §1 咖啡行与 frontmatter `last_updated`（改前 `git show <分支>:_3.PROJECT/STEWARD.md | cmp -` 确认无他人改动）。
 
-## 5. 提交（vault 本地的合并与提交由用户手动）
+## 5. 收尾校验（vault 本地的提交与合并由用户手动；不另建分支）
 
 ```
-python3 -I tools/verify_pointers.py . && python3 -I tools/count_unverified.py . --baseline && python3 -I tools/scan_numeric_claims.py . >/dev/null
-tools/commit_branch.sh coffee-instr-2026-12-22 <消息文件> "_3.PROJECT/coffee instr/<文件>" ...
+python3 -I tools/verify_pointers.py . && python3 -I tools/count_unverified.py . --baseline && python3 -I tools/scan_numeric_claims.py .
 ```
-退出码一律不经管道取（`| tail` 会吞掉退出码）。脚本会逐文件 cmp，并报真实暂存区条数（应为 0）。
+退出码一律不经管道取（`| tail` 会吞掉退出码）。只改工作区文件，不 `git add`／`commit`。
+只有用户明确要求分支提交时，才用 `tools/commit_branch.sh <分支> <消息文件> <文件...>`（临时 index＋commit-tree，不切工作区；会逐文件 cmp）。
 
 ## 6. 汇报
 
